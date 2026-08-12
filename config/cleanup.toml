@@ -1,0 +1,9 @@
+# Docker cleanup policy consumed by bin/docker-prune.
+# Values are plain strings; keep quotes around filters with '='.
+[cleanup]
+confirm = true
+container_filter = "status=exited"
+image_filter = "dangling=true"
+
+[docker]
+command = "docker"
