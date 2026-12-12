@@ -48,6 +48,17 @@ TOML
   check "docker command" "podman" "$CONFIG_DOCKER_CMD"
 }
 
+test_default_config() {
+  cat > "$tmp_dir/defaults.toml" <<'TOML'
+[cleanup]
+confirm = true
+TOML
+  parse_config "$tmp_dir/defaults.toml"
+  check "default container filter" "status=exited" "$CONFIG_CONTAINER_FILTER"
+  check "default image filter" "dangling=true" "$CONFIG_IMAGE_FILTER"
+  check "default docker command" "docker" "$CONFIG_DOCKER_CMD"
+}
+
 test_remove_ids_dry_run() {
   CONFIG_DOCKER_CMD="docker"
   local output
@@ -59,6 +70,7 @@ test_remove_ids_dry_run() {
 test_trim
 test_is_true
 test_parse_config
+test_default_config
 test_remove_ids_dry_run
 
 printf 'passed: %s\n' "$passed"
